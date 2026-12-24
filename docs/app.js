@@ -1,4 +1,43 @@
 /* ==========================================================================
+   EDIT ME FIRST — Project estimator configuration
+   --------------------------------------------------------------------------
+   Every price, timeline, multiplier and note used by the Project estimator on
+   the site lives in this one object. Change numbers here. Nothing else on the
+   page needs to be edited.
+
+   The values below are EXAMPLE RATES, not Fahad's real pricing. Keep
+   isExample: true. With it on, the estimator shows the "Example rates" tag
+   and the "not a quote" note. Set it to false only after real numbers are in.
+   ========================================================================== */
+var ESTIMATOR_CONFIG = {
+  isExample: true,
+  currencySymbol: "$",
+  rangeSpread: 0.35, // top of the price range = low x (1 + rangeSpread)
+  weekSpread: 0.35, // top of the week range = low weeks x (1 + weekSpread)
+  minWeeks: 2,
+  types: [
+    { value: "mvp", label: "SaaS MVP", base: 4500, weeks: 4 },
+    { value: "landing", label: "Landing page or redesign", base: 1800, weeks: 2 },
+    { value: "design", label: "Design system and UI kit", base: 6500, weeks: 5 },
+    { value: "perf", label: "Performance and Core Web Vitals rescue", base: 2400, weeks: 2 }
+  ],
+  speeds: [
+    { value: "standard", label: "Standard", costMultiplier: 1, timeMultiplier: 1 },
+    { value: "fast", label: "Fast-track with a second engineer", costMultiplier: 1.3, timeMultiplier: 0.72 },
+    { value: "relaxed", label: "Relaxed, six weeks or more", costMultiplier: 0.92, timeMultiplier: 1.15 }
+  ],
+  addons: [
+    { value: "auth", label: "Auth and billing", cost: 1800, weeks: 1 },
+    { value: "ai", label: "AI workflow", cost: 2200, weeks: 2 },
+    { value: "realtime", label: "Real-time features", cost: 2000, weeks: 1.5 },
+    { value: "admin", label: "Admin dashboard", cost: 1400, weeks: 1 },
+    { value: "integrations", label: "Third-party integrations (CRM, ERP)", cost: 1600, weeks: 1 },
+    { value: "migration", label: "Data migration", cost: 1200, weeks: 1 }
+  ],
+  exampleNote: "Example rates only — not a quote. Final scope, price and payment terms are agreed in writing before work starts."
+};
+
+/* ==========================================================================
    Fahad Rehmani — profile site behaviour
    Sections: helpers, load sequence, smooth scroll, reveal, field kit tools.
    Everything runs client-side. No network calls, no tracking.
@@ -10,7 +49,6 @@
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
-  function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
 
   /* ---------- Copy to clipboard (with fallback) ---------- */
   function legacyCopy(text) {
@@ -134,64 +172,105 @@
 
   /* ======================================================================
      Tool 1 — Project estimator
+     All numbers come from ESTIMATOR_CONFIG at the top of this file.
+     The HTML holds only empty selects and a fieldset; labels, prices and
+     timelines are built here from the config.
      ====================================================================== */
   var estType = $("#est-type");
   var estSpeed = $("#est-speed");
   if (estType && estSpeed && $("#est-range")) {
-    var estAddons = $$(".est-addon");
+    var cfg = ESTIMATOR_CONFIG;
+    var fmt = function (n) { return cfg.currencySymbol + Math.round(n).toLocaleString("en-US"); };
     var estBrief = "";
 
+    var fillSelect = function (select, items) {
+      select.innerHTML = "";
+      items.forEach(function (item) {
+        var opt = document.createElement("option");
+        opt.value = item.value;
+        opt.textContent = item.label;
+        select.appendChild(opt);
+      });
+    };
+    fillSelect(estType, cfg.types);
+    fillSelect(estSpeed, cfg.speeds);
+
+    var addonsBox = $("#est-addons");
+    var estAddons = [];
+    if (addonsBox) {
+      cfg.addons.forEach(function (addon) {
+        var label = document.createElement("label");
+        label.className = "check";
+        var box = document.createElement("input");
+        box.type = "checkbox";
+        box.className = "est-addon";
+        box.value = addon.value;
+        label.appendChild(box);
+        label.appendChild(document.createTextNode(" " + addon.label));
+        addonsBox.appendChild(label);
+        estAddons.push({ box: box, cost: addon.cost, weeks: addon.weeks, label: addon.label });
+      });
+    }
+
+    var findOption = function (items, value) {
+      for (var i = 0; i < items.length; i++) if (items[i].value === value) return items[i];
+      return items[0];
+    };
+
     var computeEstimate = function () {
-      var typeOpt = estType.options[estType.selectedIndex];
-      var speedOpt = estSpeed.options[estSpeed.selectedIndex];
-      var base = Number(typeOpt.getAttribute("data-base"));
-      var baseWeeks = Number(typeOpt.getAttribute("data-weeks"));
-      var costMult = Number(speedOpt.getAttribute("data-cost"));
-      var timeMult = Number(speedOpt.getAttribute("data-time"));
+      var type = findOption(cfg.types, estType.value);
+      var speed = findOption(cfg.speeds, estSpeed.value);
       var addCost = 0;
       var addWeeks = 0;
       var picked = [];
-      estAddons.forEach(function (box) {
-        if (box.checked) {
-          addCost += Number(box.getAttribute("data-cost"));
-          addWeeks += Number(box.getAttribute("data-weeks"));
-          picked.push(box.value);
+      estAddons.forEach(function (addon) {
+        if (addon.box.checked) {
+          addCost += addon.cost;
+          addWeeks += addon.weeks;
+          picked.push(addon.label);
         }
       });
-      var low = (base + addCost) * costMult;
-      var high = low * 1.35;
-      var weeksLow = Math.max(2, Math.round((baseWeeks + addWeeks) * timeMult));
-      var weeksHigh = Math.max(weeksLow + 1, Math.round(weeksLow * 1.35));
-      var typeLabel = typeOpt.textContent;
-      var speedLabel = speedOpt.textContent;
+      var low = (type.base + addCost) * speed.costMultiplier;
+      var high = low * (1 + cfg.rangeSpread);
+      var weeksLow = Math.max(cfg.minWeeks, Math.round((type.weeks + addWeeks) * speed.timeMultiplier));
+      var weeksHigh = Math.max(weeksLow + 1, Math.round(weeksLow * (1 + cfg.weekSpread)));
 
-      $("#est-range").textContent = money(low) + " – " + money(high);
+      $("#est-range").textContent = fmt(low) + " – " + fmt(high);
       $("#est-weeks").textContent = "≈ " + weeksLow + "–" + weeksHigh + " weeks of build time";
-      $("#est-base").textContent = money(base);
-      $("#est-addons").textContent = picked.length ? picked.length + " selected · " + money(addCost) : "none";
-      $("#est-speed-label").textContent = speedLabel;
+      $("#est-base").textContent = fmt(type.base);
+      $("#est-addons-summary").textContent = picked.length ? picked.length + " selected · " + fmt(addCost) : "none";
+      $("#est-speed-label").textContent = speed.label;
 
-      estBrief = [
+      var tag = $("#est-tag");
+      if (tag) tag.hidden = !cfg.isExample;
+      var note = $("#est-terms");
+      if (note) {
+        note.hidden = !cfg.isExample;
+        note.textContent = cfg.exampleNote;
+      }
+
+      var lines = [
         "Project brief",
-        "Type: " + typeLabel,
+        "Type: " + type.label,
         "Add-ons: " + (picked.length ? picked.join(", ") : "none"),
-        "Timeline: " + speedLabel,
-        "Estimate: " + money(low) + " – " + money(high) + " · " + weeksLow + "–" + weeksHigh + " weeks",
-        "",
-        "Sent from the field kit at https://fahaduck.github.io/Fahaduck/"
-      ].join("\n");
+        "Timeline: " + speed.label,
+        "Estimate: " + fmt(low) + " – " + fmt(high) + " · " + weeksLow + "–" + weeksHigh + " weeks"
+      ];
+      if (cfg.isExample) lines.push("Rates shown are example rates, not a quote.");
+      lines.push("", "Sent from the field kit at https://fahaduck.github.io/Fahaduck/");
+      estBrief = lines.join("\n");
 
       var mail = $("#est-mail");
       if (mail) {
         mail.href = "mailto:fahad.rehmani.dev@gmail.com?subject=" +
-          encodeURIComponent("Project brief: " + typeLabel) +
+          encodeURIComponent("Project brief: " + type.label) +
           "&body=" + encodeURIComponent(estBrief);
       }
     };
 
     estType.addEventListener("change", computeEstimate);
     estSpeed.addEventListener("change", computeEstimate);
-    estAddons.forEach(function (box) { box.addEventListener("change", computeEstimate); });
+    estAddons.forEach(function (addon) { addon.box.addEventListener("change", computeEstimate); });
     var estCopy = $("#est-copy");
     if (estCopy) estCopy.addEventListener("click", function () { computeEstimate(); copyText(estBrief, estCopy); });
     computeEstimate();
