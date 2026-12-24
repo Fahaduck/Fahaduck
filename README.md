@@ -1,32 +1,33 @@
 <!--
-  ✏️  Fahad Rehmani — GitHub profile README
+  ✏️  Fahad Rehmani — GitHub profile README (Forward Deployed Engineer)
   Repo: github.com/Fahaduck/Fahaduck  (this repo must stay public to show on the profile)
 
   Quick edits:
   • Name / tagline  → change `text=` and `desc=` in the capsule-render URL below
   • Typing lines    → change `lines=` in the readme-typing-svg URL
-  • Links           → update the badge row (portfolio, site, LinkedIn, email)
+  • Links           → update the badge row (site, portfolio, LinkedIn, email)
   • Projects        → edit the "Live products" table
+  • Site + tools    → docs/index.html, docs/styles.css, docs/app.js, docs/scene.js (see AGENTS.md, DESIGN.md)
 -->
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:070709,50:1e1b4b,100:7c3aed&height=230&section=header&text=Fahad%20Rehmani&fontSize=64&fontColor=ffffff&fontAlignY=38&desc=Fractional%20Tech%20Lead%20%C2%B7%20Principal%20Next.js%20Architect&descAlignY=60&descSize=18&animation=fadeIn" width="100%" alt="Fahad Rehmani — Fractional Tech Lead & Principal Next.js Architect" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:070d14,50:14243a,100:f6a723&height=230&section=header&text=Fahad%20Rehmani&fontSize=64&fontColor=ece5d5&fontAlignY=38&desc=Forward%20Deployed%20Engineer%20%C2%B7%20Principal%20Next.js%20Architect&descAlignY=60&descSize=18&animation=fadeIn" width="100%" alt="Fahad Rehmani — Forward Deployed Engineer & Principal Next.js Architect" />
 
 <a href="https://fahadrehmani.com">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&pause=1200&color=A78BFA&center=true&vCenter=true&width=620&lines=I%20help%20funded%20startups%20ship%20fast%2C%20scalable%20web%20products.;Next.js%2015%20%C2%B7%20React%2019%20%C2%B7%20TypeScript%20strict%20%C2%B7%20Edge%20runtimes;From%20idea%20to%20production%20in%20weeks%20%E2%80%94%20zero%20technical%20debt." alt="Typing intro" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&pause=1200&color=F6A723&center=true&vCenter=true&width=640&lines=I%20embed%20with%20funded%20teams%20and%20ship%20the%20product.;Forward%20deployed%20engineer%20%C2%B7%20Next.js%2015%20%C2%B7%20TypeScript%20strict;From%20first%20call%20to%20production%20in%20weeks%20%E2%80%94%20zero%20technical%20debt." alt="Typing intro" />
 </a>
 
 <br />
 
 <a href="https://fahaduck.github.io/Fahaduck/"><img src="https://img.shields.io/badge/Site-fahaduck.github.io-0ea5e9?style=for-the-badge&logo=githubpages&logoColor=white" alt="Profile site" /></a>
-<a href="https://fahadrehmani.com"><img src="https://img.shields.io/badge/Portfolio-fahadrehmani.com-7c3aed?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio" /></a>
+<a href="https://fahadrehmani.com"><img src="https://img.shields.io/badge/Portfolio-fahadrehmani.com-f6a723?style=for-the-badge&logo=vercel&logoColor=black" alt="Portfolio" /></a>
 <a href="https://www.linkedin.com/in/fahad-rehmani/"><img src="https://img.shields.io/badge/LinkedIn-Fahad_Rehmani-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
 <a href="mailto:fahad.rehmani.dev@gmail.com"><img src="https://img.shields.io/badge/Email-fahad.rehmani.dev@gmail.com-ea4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
 
 <br /><br />
 
-<img src="https://komarev.com/ghpvc/?username=Fahaduck&label=Profile%20views&color=7c3aed&style=flat-square" alt="Profile views" />
+<img src="https://komarev.com/ghpvc/?username=Fahaduck&label=Profile%20views&color=f6a723&style=flat-square" alt="Profile views" />
 
 </div>
 
@@ -34,12 +35,13 @@
 
 ## 👋 About me
 
-I am **Fahad Rehmani**, a Fractional Tech Lead and Principal Next.js Architect. I partner with funded startups and engineering teams to ship high-concurrency web products, unblock engineering velocity, and remove technical debt.
+I am **Fahad Rehmani**, a forward deployed engineer and principal Next.js architect. I embed with funded teams, write production code beside them, and leave behind systems that keep running after I step back.
 
+- 🧭 **Embedded on the ground** — I join your standups, your repo and your release rhythm.
 - ⚡ **Faster load times** — I take slow platforms to sub-second responses.
 - 🎯 **Conversion-focused UI** — interfaces built to turn visitors into customers.
 - 🧱 **Zero technical debt** — clean, typed, tested architecture from day one.
-- 🚀 **Idea to production in weeks** — not quarters.
+- 🚀 **Idea to production in weeks** — working software every week, not a status deck.
 - 🌍 Based in **UTC+5 (PKT)**, working with teams worldwide.
 
 ---
@@ -68,6 +70,19 @@ I am **Fahad Rehmani**, a Fractional Tech Lead and Principal Next.js Architect. 
 
 ---
 
+## 🧰 Field kit — live tools
+
+Four tools that run in your browser. No signup, no server, no tracking. Open the kit at **[fahaduck.github.io/Fahaduck/#kit](https://fahaduck.github.io/Fahaduck/#kit)**.
+
+| Tool | What it does | Try it |
+| :-- | :-- | :-: |
+| **Project estimator** | Pick a scope, timeline and add-ons. Get a ballpark budget range and build window, ready to email. | [Open](https://fahaduck.github.io/Fahaduck/#kit) |
+| **JSON → TypeScript** | Paste JSON, get strict TypeScript interfaces. Handles nested objects, arrays, mixed unions and optional keys. | [Open](https://fahaduck.github.io/Fahaduck/#kit) |
+| **UTM builder** | Build clean campaign links with source, medium, campaign, term and content. Checks the URL before you copy. | [Open](https://fahaduck.github.io/Fahaduck/#kit) |
+| **Load margin** | Enter linehaul, miles, fuel price, MPG and fixed cost. See net profit, revenue per mile and margin. | [Open](https://fahaduck.github.io/Fahaduck/#kit) |
+
+---
+
 ## 🛠️ Stack I build with
 
 <div align="center">
@@ -84,6 +99,7 @@ I am **Fahad Rehmani**, a Fractional Tech Lead and Principal Next.js Architect. 
 
 | Service | What you get |
 | :-- | :-- |
+| **Forward Deployed Engineering** | I embed with your team, ship production code beside you, and hand off a system your team can run alone. |
 | **Full-Stack SaaS MVP** | A production-ready product from idea to launch in weeks. |
 | **High-Ticket Landing Pages & Redesigns** | A conversion-focused site that earns its keep. |
 | **Design Systems & UI Libraries** | Accessible, reusable components on Radix UI + Tailwind. |
@@ -95,12 +111,12 @@ I am **Fahad Rehmani**, a Fractional Tech Lead and Principal Next.js Architect. 
 
 <div align="center">
 
-<img height="165" src="https://github-readme-stats.vercel.app/api?username=Fahaduck&show_icons=true&include_all_commits=true&theme=tokyonight&bg_color=0D0D12&title_color=A78BFA&icon_color=A78BFA&text_color=E4E4E7&border_color=27272A" alt="GitHub stats" />
-<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Fahaduck&layout=compact&langs_count=6&theme=tokyonight&bg_color=0D0D12&title_color=A78BFA&text_color=E4E4E7&border_color=27272A" alt="Top languages" />
+<img height="165" src="https://github-readme-stats.vercel.app/api?username=Fahaduck&show_icons=true&include_all_commits=true&theme=tokyonight&bg_color=0D0D12&title_color=F6A723&icon_color=F6A723&text_color=ECE5D5&border_color=27272A" alt="GitHub stats" />
+<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Fahaduck&layout=compact&langs_count=6&theme=tokyonight&bg_color=0D0D12&title_color=F6A723&text_color=ECE5D5&border_color=27272A" alt="Top languages" />
 
 <br />
 
-<img src="https://streak-stats.demolab.com?user=Fahaduck&theme=tokyonight&background=0D0D12&border=27272A&stroke=27272A&ring=A78BFA&fire=8B5CF6&currStreakLabel=A78BFA&sideLabels=E4E4E7&dates=71717A" alt="Streak stats" />
+<img src="https://streak-stats.demolab.com?user=Fahaduck&theme=tokyonight&background=0D0D12&border=27272A&stroke=27272A&ring=F6A723&fire=F6A723&currStreakLabel=F6A723&sideLabels=ECE5D5&dates=71717A" alt="Streak stats" />
 
 </div>
 
@@ -112,10 +128,10 @@ I am **Fahad Rehmani**, a Fractional Tech Lead and Principal Next.js Architect. 
 
 **Have a product to ship or a platform to fix?**
 
-<a href="https://fahadrehmani.com/contact"><img src="https://img.shields.io/badge/Book_a_discovery_call-7c3aed?style=for-the-badge" alt="Book a call" /></a>
+<a href="https://fahadrehmani.com/contact"><img src="https://img.shields.io/badge/Book_a_discovery_call-f6a723?style=for-the-badge&logoColor=black" alt="Book a call" /></a>
 <a href="mailto:fahad.rehmani.dev@gmail.com"><img src="https://img.shields.io/badge/Send_an_email-18181b?style=for-the-badge" alt="Email" /></a>
 <a href="https://www.linkedin.com/in/fahad-rehmani/"><img src="https://img.shields.io/badge/Connect_on_LinkedIn-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
 
 </div>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:7c3aed,50:1e1b4b,100:070709&height=120&section=footer" width="100%" alt="" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:f6a723,50:14243a,100:070d14&height=120&section=footer" width="100%" alt="" />
