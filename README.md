@@ -102,10 +102,6 @@ I am **Fahad Rehmani**, a Fractional Tech Lead and Principal Next.js Architect. 
 
 <img src="https://streak-stats.demolab.com?user=Fahaduck&theme=tokyonight&background=0D0D12&border=27272A&stroke=27272A&ring=A78BFA&fire=8B5CF6&currStreakLabel=A78BFA&sideLabels=E4E4E7&dates=71717A" alt="Streak stats" />
 
-<br /><br />
-
-<img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=Fahaduck&bg_color=0D0D12&color=A78BFA&line=8B5CF6&point=FFFFFF&area=true&hide_border=true&custom_title=Contribution%20Activity" alt="Activity graph" />
-
 </div>
 
 ---
