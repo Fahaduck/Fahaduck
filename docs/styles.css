@@ -319,6 +319,13 @@ h2 {
   letter-spacing: -0.03em; line-height: 1.06; color: var(--amber); overflow-wrap: anywhere;
 }
 .tool-sub { color: var(--muted); font-size: 14.5px; }
+.result-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.example-tag {
+  font-family: var(--mono); font-size: 11px; line-height: 1; white-space: nowrap;
+  color: var(--amber); background: rgba(246, 167, 35, 0.12);
+  border: 1px solid rgba(246, 167, 35, 0.5); border-radius: 999px; padding: 5px 9px;
+}
+.example-tag[hidden] { display: none; }
 .stat-rows { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
 .stat-row { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
 .stat-row span { color: var(--muted); }
