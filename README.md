@@ -19,7 +19,7 @@
 
 <br />
 
-<a href="https://fahaduck.github.io"><img src="https://img.shields.io/badge/Profile_Site-fahaduck.github.io-0ea5e9?style=for-the-badge&logo=githubpages&logoColor=white" alt="Profile site" /></a>
+<a href="https://fahaduck.github.io/Fahaduck/"><img src="https://img.shields.io/badge/Site-fahaduck.github.io-0ea5e9?style=for-the-badge&logo=githubpages&logoColor=white" alt="Profile site" /></a>
 <a href="https://fahadrehmani.com"><img src="https://img.shields.io/badge/Portfolio-fahadrehmani.com-7c3aed?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio" /></a>
 <a href="https://www.linkedin.com/in/fahad-rehmani/"><img src="https://img.shields.io/badge/LinkedIn-Fahad_Rehmani-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
 <a href="mailto:fahad.rehmani.dev@gmail.com"><img src="https://img.shields.io/badge/Email-fahad.rehmani.dev@gmail.com-ea4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
@@ -105,14 +105,6 @@ I am **Fahad Rehmani**, a Fractional Tech Lead and Principal Next.js Architect. 
 <br /><br />
 
 <img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=Fahaduck&bg_color=0D0D12&color=A78BFA&line=8B5CF6&point=FFFFFF&area=true&hide_border=true&custom_title=Contribution%20Activity" alt="Activity graph" />
-
-<br />
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Fahaduck/Fahaduck/output/github-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Fahaduck/Fahaduck/output/github-snake.svg" />
-  <img alt="Contribution snake animation" src="https://raw.githubusercontent.com/Fahaduck/Fahaduck/output/github-snake-dark.svg" />
-</picture>
 
 </div>
 
