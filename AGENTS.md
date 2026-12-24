@@ -21,6 +21,7 @@ This repo holds the GitHub profile README (`README.md`) and the static site in `
 - **Respect `prefers-reduced-motion`.** No loop, no smooth scroll, no reveal.
 - **Tools stay private.** Every tool in the field kit runs client-side only. Never add analytics, trackers, or form posts to third parties.
 - **Copy is plain.** Short sentences, active voice, numbers only when real. Call "forward deployed" work what it is: embedding with a team and shipping.
+- **Estimator numbers are examples until replaced.** `ESTIMATOR_CONFIG.isExample` stays `true` (which shows the "Example rates" tag and the "not a quote" note) until Fahad supplies real rates. Change rates only inside `ESTIMATOR_CONFIG`, never in the HTML. Do not add payment terms he has not confirmed.
 
 ## Where things live
 
@@ -28,7 +29,7 @@ This repo holds the GitHub profile README (`README.md`) and the static site in `
 | :-- | :-- |
 | `docs/index.html` | Copy, project rows, tool markup, meta tags |
 | `docs/styles.css` | Tokens, layout, new components |
-| `docs/app.js` | Nav, scroll, reveals, tool logic (`generateTs` holds the JSON to TypeScript rules) |
+| `docs/app.js` | Nav, scroll, reveals, tool logic (`ESTIMATOR_CONFIG` at the top holds every estimator price, timeline, multiplier and note; `generateTs` holds the JSON to TypeScript rules) |
 | `docs/scene.js` | Terrain map, pointer and scroll response |
 | `README.md` | GitHub profile content (badges, tables, links) |
 | `DESIGN.md` | Token and motion rules |
@@ -38,7 +39,7 @@ This repo holds the GitHub profile README (`README.md`) and the static site in `
 - `node --check docs/app.js` and `node --input-type=module --check < docs/scene.js`
 - Open the site at 375px and 1280px widths. No horizontal scroll.
 - Keyboard: Tab through nav, hero buttons, kit tabs (arrow keys switch tabs) and every tool input.
-- Field kit tools with sample data: estimator totals, JSON error and valid output, UTM invalid URL message, margin negative and positive cases.
+- Field kit tools with sample data: estimator totals and "Example rates" tag, JSON error and valid output, UTM invalid URL message, margin negative and positive cases.
 - Deploy: commit to `main`. Pages rebuilds from `docs/`. Hard-refresh to bypass cache.
 
 ## Notes
