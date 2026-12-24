@@ -76,7 +76,7 @@ Four tools that run in your browser. No signup, no server, no tracking. Open the
 
 | Tool | What it does | Try it |
 | :-- | :-- | :-: |
-| **Project estimator** | Pick a scope, timeline and add-ons. Get a ballpark budget range and build window, ready to email. | [Open](https://fahaduck.github.io/Fahaduck/#kit) |
+| **Project estimator** | Pick a scope, timeline and add-ons. Get a ballpark budget range and build window, ready to email. Uses example rates until final rates are set. | [Open](https://fahaduck.github.io/Fahaduck/#kit) |
 | **JSON → TypeScript** | Paste JSON, get strict TypeScript interfaces. Handles nested objects, arrays, mixed unions and optional keys. | [Open](https://fahaduck.github.io/Fahaduck/#kit) |
 | **UTM builder** | Build clean campaign links with source, medium, campaign, term and content. Checks the URL before you copy. | [Open](https://fahaduck.github.io/Fahaduck/#kit) |
 | **Load margin** | Enter linehaul, miles, fuel price, MPG and fixed cost. See net profit, revenue per mile and margin. | [Open](https://fahaduck.github.io/Fahaduck/#kit) |
